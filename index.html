@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Riddhi's Diet/Schedule Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[radial-gradient(circle_at_8%_12%,rgba(244,114,182,0.26)_0%,transparent_30%),radial-gradient(circle_at_88%_14%,rgba(251,191,219,0.35)_0%,transparent_28%),radial-gradient(circle_at_75%_88%,rgba(254,205,211,0.35)_0%,transparent_25%),linear-gradient(135deg,#fff6fb_0%,#ffeaf4_45%,#ffe4ef_100%)] bg-fixed p-4 sm:p-6 text-rose-900">
+  <div class="mx-auto grid w-full max-w-6xl gap-4 sm:gap-5 pb-6">
+    <div class="rounded-2xl border border-white/30 bg-gradient-to-r from-pink-400 via-pink-500 to-rose-400 p-4 sm:p-5 shadow-xl text-rose-50">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Riddhi's Diet/Schedule Planner</h1>
+      <p class="text-sm text-rose-50/90">Your clean daily dashboard for meals, routine, supplements and progress. Works fully offline.</p>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <strong id="todayDate"></strong><br>
+          <span class="text-sm text-rose-50/90">Track daily goals and progress</span>
+          <div id="appVersion" class="mt-1 inline-block rounded-full border border-white/40 bg-white/20 px-2 py-1 text-[11px] text-rose-50">Version</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-pink-200/60 bg-pink-50/90 backdrop-blur p-4 sm:p-5 shadow-lg">
+      <h2 class="text-lg font-semibold text-rose-900 mb-3">Daily Checklist</h2>
+      <p id="viewerHint" class="mb-2 text-sm text-rose-700">
+        Basic HTML viewers may not run scripts. This fallback checklist is visible without JavaScript.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="taskList">
+        <div class="rounded-xl border border-pink-200 bg-white/70 p-3">
+          <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-rose-700">Routine</div>
+          <label class="flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Workout Routine</span></label>
+          <label class="mt-2 block text-xs font-semibold uppercase tracking-wide text-rose-700">Workout Notes</label>
+          <textarea class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-rose-900 outline-none" rows="2" placeholder="Example: Chest + triceps, 20 min cardio"></textarea>
+          <label class="mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Post Workout Whey (+24g Protein)</span></label>
+          <label class="mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Pre Meal (Husk + Apple Cider Vinegar)</span></label>
+        </div>
+        <div class="rounded-xl border border-pink-200 bg-white/70 p-3">
+          <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-rose-700">Self Care</div>
+          <label class="flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Minoxidil</span></label>
+          <label class="mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Night Skin Care</span></label>
+          <label class="mt-2 block text-xs font-semibold uppercase tracking-wide text-rose-700">Extra Self Care Notes</label>
+          <textarea class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-rose-900 outline-none" rows="2" placeholder="Example: Oil massage, face mask"></textarea>
+        </div>
+        <div class="rounded-xl border border-pink-200 bg-white/70 p-3">
+          <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-rose-700">Medicines</div>
+          <label class="flex items-center gap-3 rounded-xl border border-pink-300 bg-pink-100 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500" disabled><span>Medicines (auto-checks when all below are done)</span></label>
+          <label class="mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Iron</span></label>
+          <label class="mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Vitamin C</span></label>
+          <label class="mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm"><input type="checkbox" class="h-4 w-4 accent-pink-500"><span>Multivitamin</span></label>
+          <label class="mt-2 block text-xs font-semibold uppercase tracking-wide text-rose-700">Extra Medicines Notes</label>
+          <textarea class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-rose-900 outline-none" rows="2" placeholder="Example: Added magnesium at night"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-pink-200/60 bg-pink-50/90 backdrop-blur p-4 sm:p-5 shadow-lg">
+      <h2 class="text-lg font-semibold text-rose-900 mb-3">Water, Coffee and Macros</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div>
+          <label class="text-sm text-rose-700">Water Goal (liters)</label>
+          <input id="waterGoal" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="0.1" step="0.1" value="3">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Water Done (liters)</label>
+          <div class="mt-1 grid grid-cols-[44px_1fr_44px] gap-2 items-center">
+            <button class="h-10 rounded-xl border border-pink-200 bg-pink-100 text-rose-800 text-xl font-bold" id="waterMinus" type="button" aria-label="Decrease water intake">-</button>
+            <input id="waterDone" class="w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-center font-semibold text-rose-900 outline-none" type="number" min="0" value="0" readonly>
+            <button class="h-10 rounded-xl border border-pink-200 bg-pink-100 text-rose-800 text-xl font-bold" id="waterPlus" type="button" aria-label="Increase water intake">+</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Coffee Goal (cups)</label>
+          <input id="coffeeGoal" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="0" value="2">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Coffee Done (cups)</label>
+          <div class="mt-1 grid grid-cols-[44px_1fr_44px] gap-2 items-center">
+            <button class="h-10 rounded-xl border border-pink-200 bg-pink-100 text-rose-800 text-xl font-bold" id="coffeeMinus" type="button" aria-label="Decrease coffee intake">-</button>
+            <input id="coffeeDone" class="w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-center font-semibold text-rose-900 outline-none" type="number" min="0" value="0" readonly>
+            <button class="h-10 rounded-xl border border-pink-200 bg-pink-100 text-rose-800 text-xl font-bold" id="coffeePlus" type="button" aria-label="Increase coffee intake">+</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Protein Goal (g)</label>
+          <input id="proteinGoal" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="1" value="120">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Fat Goal (g)</label>
+          <input id="fatGoal" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="1" value="70">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Calories Goal (kcal)</label>
+          <input id="calorieGoal" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="1" value="2200">
+        </div>
+      </div>
+
+      <div class="mt-3 grid gap-3">
+        <div>
+          <div class="mb-1 flex justify-between text-xs font-semibold text-rose-800"><span>Water</span><span id="waterText">0/3 L</span></div>
+          <div class="h-2.5 rounded-full bg-pink-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-500 w-0 transition-all" id="waterBar"></div></div>
+        </div>
+        <div>
+          <div class="mb-1 flex justify-between text-xs font-semibold text-rose-800"><span>Coffee</span><span id="coffeeText">0/2</span></div>
+          <div class="h-2.5 rounded-full bg-pink-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-500 w-0 transition-all" id="coffeeBar"></div></div>
+        </div>
+        <div>
+          <div class="mb-1 flex justify-between text-xs font-semibold text-rose-800"><span>Protein</span><span id="proteinText">0/120 g</span></div>
+          <div class="h-2.5 rounded-full bg-pink-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-rose-400 to-red-500 w-0 transition-all" id="proteinBar"></div></div>
+        </div>
+        <div>
+          <div class="mb-1 flex justify-between text-xs font-semibold text-rose-800"><span>Fats</span><span id="fatText">0/70 g</span></div>
+          <div class="h-2.5 rounded-full bg-pink-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-rose-400 to-red-500 w-0 transition-all" id="fatBar"></div></div>
+        </div>
+        <div>
+          <div class="mb-1 flex justify-between text-xs font-semibold text-rose-800"><span>Calories</span><span id="calorieText">0/2200 kcal</span></div>
+          <div class="h-2.5 rounded-full bg-pink-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-rose-400 to-red-500 w-0 transition-all" id="calorieBar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-pink-200/60 bg-pink-50/90 backdrop-blur p-4 sm:p-5 shadow-lg">
+      <h2 class="text-lg font-semibold text-rose-900 mb-3">Meals (Protein, Fats and Calories)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div>
+          <label class="text-sm text-rose-700">Meal Name</label>
+          <input id="mealName" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="text" placeholder="Example: Lunch - Dal Rice">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Protein (g)</label>
+          <input id="mealProtein" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="0" step="0.1" value="0">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Fats (g)</label>
+          <input id="mealFat" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="0" step="0.1" value="0">
+        </div>
+        <div>
+          <label class="text-sm text-rose-700">Calories (kcal)</label>
+          <input id="mealCalories" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-rose-900 outline-none focus:ring-2 focus:ring-pink-300" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="flex items-end">
+          <button class="rounded-xl bg-gradient-to-r from-pink-400 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow hover:brightness-105" id="addMealBtn">Add Meal</button>
+        </div>
+      </div>
+
+      <table class="mt-3 w-full overflow-hidden rounded-xl border border-pink-200 bg-white/80 text-sm">
+        <thead>
+          <tr>
+            <th class="bg-pink-100 px-2 py-2 text-left text-xs uppercase tracking-wide text-rose-700">Meal</th>
+            <th class="bg-pink-100 px-2 py-2 text-left text-xs uppercase tracking-wide text-rose-700">Protein (g)</th>
+            <th class="bg-pink-100 px-2 py-2 text-left text-xs uppercase tracking-wide text-rose-700">Fats (g)</th>
+            <th class="bg-pink-100 px-2 py-2 text-left text-xs uppercase tracking-wide text-rose-700">Calories (kcal)</th>
+            <th class="bg-pink-100 px-2 py-2 text-left text-xs uppercase tracking-wide text-rose-700">Action</th>
+          </tr>
+        </thead>
+        <tbody id="mealTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="rounded-2xl border border-pink-200/60 bg-pink-50/90 backdrop-blur p-4 sm:p-5 shadow-lg">
+      <h2 class="text-lg font-semibold text-rose-900 mb-3">Today Progress</h2>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="completionText" class="text-sm font-semibold text-rose-800"></div>
+        <div id="completionFallback" class="text-sm text-rose-700">Task progress: 0/8 tasks (open in browser for live updates)</div>
+        <button class="rounded-xl bg-gradient-to-r from-rose-500 to-red-500 px-4 py-2 text-sm font-semibold text-white shadow hover:brightness-105" id="resetTodayBtn">Reset Today</button>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-pink-200/60 bg-pink-50/90 backdrop-blur p-4 sm:p-5 shadow-lg">
+      <h2 class="text-lg font-semibold text-rose-900 mb-3">Last 10 Days History</h2>
+      <div id="historyContainer" class="grid gap-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    const viewerHint = document.getElementById("viewerHint");
+    if (viewerHint) {
+      viewerHint.style.display = "none";
+    }
+    const completionFallback = document.getElementById("completionFallback");
+    if (completionFallback) {
+      completionFallback.style.display = "none";
+    }
+
+    const STORAGE_KEY = "riddhi_planner_v2";
+    const APP_VERSION = "v2.2";
+    const WHEY_PROTEIN_GRAMS = 24;
+    const WATER_STEP_LITERS = 0.25;
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const taskDefs = [
+      { key: "workout", label: "Workout Routine" },
+      { key: "minoxidil", label: "Minoxidil" },
+      { key: "nightSkinCare", label: "Night Skin Care" },
+      { key: "vitaminC", label: "Vitamin C" },
+      { key: "iron", label: "Iron" },
+      { key: "multivitamin", label: "Multivitamin" },
+      { key: "postWorkoutWhey", label: "Post Workout Whey (+24g Protein)" },
+      { key: "preMeal", label: "Pre Meal (Husk + Apple Cider Vinegar)" }
+    ];
+    const MEDICINE_TASK_KEYS = ["iron", "vitaminC", "multivitamin"];
+    const checklistSections = [
+      {
+        title: "Routine",
+        keys: ["workout", "postWorkoutWhey", "preMeal"]
+      },
+      {
+        title: "Self Care",
+        keys: ["minoxidil", "nightSkinCare"]
+      },
+      {
+        title: "Medicines",
+        keys: MEDICINE_TASK_KEYS
+      }
+    ];
+
+    function defaultDay() {
+      const tasks = {};
+      for (const t of taskDefs) {
+        tasks[t.key] = false;
+      }
+      return {
+        tasks,
+        waterGoal: 3,
+        waterDone: 0,
+        coffeeGoal: 2,
+        coffeeDone: 0,
+        proteinGoal: 120,
+        fatGoal: 70,
+        calorieGoal: 2200,
+        workoutNotes: "",
+        selfCareNotes: "",
+        medicineNotes: "",
+        meals: []
+      };
+    }
+
+    function safeNumber(v, fallback = 0) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function normalizeDay(day) {
+      const base = defaultDay();
+      const source = day && typeof day === "object" ? day : {};
+      const sourceTasks = source.tasks && typeof source.tasks === "object" ? source.tasks : {};
+      const tasks = {};
+      for (const t of taskDefs) {
+        tasks[t.key] = Boolean(sourceTasks[t.key]);
+      }
+      const meals = Array.isArray(source.meals)
+        ? source.meals.map((m) => ({
+            name: typeof m?.name === "string" ? m.name : "",
+            protein: safeNumber(m?.protein, 0),
+            fat: safeNumber(m?.fat, 0),
+            calories: safeNumber(m?.calories, 0)
+          }))
+        : [];
+
+      const normalized = {
+        tasks,
+        waterGoal: Math.max(0.1, safeNumber(source.waterGoal, base.waterGoal)),
+        waterDone: Math.max(0, safeNumber(source.waterDone, base.waterDone)),
+        coffeeGoal: Math.max(0, safeNumber(source.coffeeGoal, base.coffeeGoal)),
+        coffeeDone: Math.max(0, safeNumber(source.coffeeDone, base.coffeeDone)),
+        proteinGoal: Math.max(1, safeNumber(source.proteinGoal, base.proteinGoal)),
+        fatGoal: Math.max(1, safeNumber(source.fatGoal, base.fatGoal)),
+        calorieGoal: Math.max(1, safeNumber(source.calorieGoal, base.calorieGoal)),
+        workoutNotes: typeof source.workoutNotes === "string" ? source.workoutNotes : "",
+        selfCareNotes: typeof source.selfCareNotes === "string" ? source.selfCareNotes : "",
+        medicineNotes: typeof source.medicineNotes === "string" ? source.medicineNotes : "",
+        meals
+      };
+
+      // Workout can be completed only when workout notes are filled.
+      if (!normalized.workoutNotes.trim()) {
+        normalized.tasks.workout = false;
+      }
+      return normalized;
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      let allDays = {};
+      if (raw) {
+        try {
+          allDays = JSON.parse(raw);
+        } catch (e) {
+          allDays = {};
+        }
+      }
+      if (!allDays[todayKey]) {
+        allDays[todayKey] = defaultDay();
+      }
+      for (const key of Object.keys(allDays)) {
+        allDays[key] = normalizeDay(allDays[key]);
+      }
+      cleanupDays(allDays);
+      saveData(allDays);
+      return allDays;
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function cleanupDays(data) {
+      const keys = Object.keys(data).sort();
+      while (keys.length > 10) {
+        const oldest = keys.shift();
+        delete data[oldest];
+      }
+    }
+
+    function getTotals(day) {
+      const mealProtein = day.meals.reduce((sum, m) => sum + safeNumber(m.protein), 0);
+      const fat = day.meals.reduce((sum, m) => sum + safeNumber(m.fat), 0);
+      const calories = day.meals.reduce((sum, m) => sum + safeNumber(m.calories), 0);
+      const wheyProtein = day.tasks.postWorkoutWhey ? WHEY_PROTEIN_GRAMS : 0;
+      const protein = mealProtein + wheyProtein;
+      return { protein, fat, calories };
+    }
+
+    function setProgress(barId, labelId, done, goal, suffix = "") {
+      const percent = goal > 0 ? Math.min((done / goal) * 100, 100) : 0;
+      document.getElementById(barId).style.width = percent + "%";
+      document.getElementById(labelId).textContent = `${done}/${goal}${suffix}`;
+    }
+
+    function renderTasks(day) {
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+
+      const medicineDone = MEDICINE_TASK_KEYS.every((key) => day.tasks[key]);
+
+      for (const section of checklistSections) {
+        const sectionWrap = document.createElement("div");
+        sectionWrap.className = "rounded-xl border border-pink-200 bg-white/70 p-3";
+
+        const title = document.createElement("div");
+        title.className = "mb-2 text-xs font-semibold uppercase tracking-wide text-rose-700";
+        title.textContent = section.title;
+        sectionWrap.appendChild(title);
+
+        if (section.title === "Medicines") {
+          const parent = document.createElement("label");
+          parent.className = "flex items-center gap-3 rounded-xl border border-pink-300 bg-pink-100 px-3 py-2.5 shadow-sm";
+          const parentCb = document.createElement("input");
+          parentCb.type = "checkbox";
+          parentCb.className = "h-4 w-4 accent-pink-500";
+          parentCb.checked = medicineDone;
+          parentCb.disabled = true;
+          const parentText = document.createElement("span");
+          parentText.textContent = "Medicines (auto-checks when all below are done)";
+          parent.appendChild(parentCb);
+          parent.appendChild(parentText);
+          sectionWrap.appendChild(parent);
+        }
+
+        for (const key of section.keys) {
+          const task = taskDefs.find((t) => t.key === key);
+          if (!task) continue;
+          const wrapper = document.createElement("label");
+          wrapper.className = "mt-2 flex items-center gap-3 rounded-xl border border-pink-200 bg-white/80 px-3 py-2.5 shadow-sm hover:shadow-md transition";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "h-4 w-4 accent-pink-500";
+          if (task.key === "workout" && !(day.workoutNotes || "").trim()) {
+            cb.disabled = true;
+            cb.title = "Add Workout Notes first";
+          }
+          cb.checked = !!day.tasks[task.key];
+          cb.addEventListener("change", () => {
+            if (task.key === "workout" && !(day.workoutNotes || "").trim()) {
+              cb.checked = false;
+              day.tasks[task.key] = false;
+              return;
+            }
+            day.tasks[task.key] = cb.checked;
+            persistAndRender();
+          });
+          const span = document.createElement("span");
+          span.textContent = task.label;
+          wrapper.appendChild(cb);
+          wrapper.appendChild(span);
+          sectionWrap.appendChild(wrapper);
+
+          if (section.title === "Routine" && task.key === "workout") {
+            const workoutGroup = document.createElement("div");
+            workoutGroup.className = "mt-2 rounded-xl border border-pink-200 bg-pink-50/70 p-2.5";
+            const noteLabel = document.createElement("label");
+            noteLabel.className = "block text-xs font-semibold uppercase tracking-wide text-rose-700";
+            noteLabel.textContent = "Workout Notes (required for Workout Routine)";
+            const noteInput = document.createElement("textarea");
+            noteInput.className = "mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-rose-900 outline-none";
+            noteInput.rows = 2;
+            noteInput.placeholder = "Example: Chest + triceps, 20 min cardio";
+            noteInput.value = day.workoutNotes || "";
+            noteInput.addEventListener("input", () => {
+              day.workoutNotes = noteInput.value;
+              if (!day.workoutNotes.trim()) {
+                day.tasks.workout = false;
+              }
+              persistOnly();
+              renderTasks(day);
+            });
+            workoutGroup.appendChild(noteLabel);
+            workoutGroup.appendChild(noteInput);
+            sectionWrap.appendChild(workoutGroup);
+          }
+        }
+
+        if (section.title === "Medicines") {
+          const medLabel = document.createElement("label");
+          medLabel.className = "mt-2 block text-xs font-semibold uppercase tracking-wide text-rose-700";
+          medLabel.textContent = "Extra Medicines Notes";
+          const medInput = document.createElement("textarea");
+          medInput.className = "mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-rose-900 outline-none";
+          medInput.rows = 2;
+          medInput.placeholder = "Example: Added magnesium at night";
+          medInput.value = day.medicineNotes || "";
+          medInput.addEventListener("input", () => {
+            day.medicineNotes = medInput.value;
+            persistOnly();
+          });
+          sectionWrap.appendChild(medLabel);
+          sectionWrap.appendChild(medInput);
+        }
+
+        if (section.title === "Self Care") {
+          const selfCareLabel = document.createElement("label");
+          selfCareLabel.className = "mt-2 block text-xs font-semibold uppercase tracking-wide text-rose-700";
+          selfCareLabel.textContent = "Extra Self Care Notes";
+          const selfCareInput = document.createElement("textarea");
+          selfCareInput.className = "mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-rose-900 outline-none";
+          selfCareInput.rows = 2;
+          selfCareInput.placeholder = "Example: Oil massage, face mask";
+          selfCareInput.value = day.selfCareNotes || "";
+          selfCareInput.addEventListener("input", () => {
+            day.selfCareNotes = selfCareInput.value;
+            persistOnly();
+          });
+          sectionWrap.appendChild(selfCareLabel);
+          sectionWrap.appendChild(selfCareInput);
+        }
+
+        taskList.appendChild(sectionWrap);
+      }
+    }
+
+    function renderMeals(day) {
+      const tbody = document.getElementById("mealTableBody");
+      tbody.innerHTML = "";
+      day.meals.forEach((meal, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="border-b border-pink-100 px-2 py-2">${meal.name || "Meal " + (idx + 1)}</td>
+          <td class="border-b border-pink-100 px-2 py-2">${safeNumber(meal.protein).toFixed(1)}</td>
+          <td class="border-b border-pink-100 px-2 py-2">${safeNumber(meal.fat).toFixed(1)}</td>
+          <td class="border-b border-pink-100 px-2 py-2">${Math.round(safeNumber(meal.calories))}</td>
+          <td class="border-b border-pink-100 px-2 py-2"><button class="rounded-lg bg-gradient-to-r from-rose-500 to-red-500 px-3 py-1.5 text-xs font-semibold text-white shadow hover:brightness-105" data-del="${idx}">Delete</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("button[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-del"));
+          day.meals.splice(idx, 1);
+          persistAndRender();
+        });
+      });
+    }
+
+    function renderHistory(data) {
+      const box = document.getElementById("historyContainer");
+      box.innerHTML = "";
+      const keys = Object.keys(data).sort().reverse();
+      for (const date of keys) {
+        const day = data[date];
+        const totals = getTotals(day);
+        const doneTasks = Object.values(day.tasks).filter(Boolean).length;
+        const totalTasks = taskDefs.length;
+        const item = document.createElement("div");
+        item.className = "rounded-xl border border-pink-200 bg-white/80 p-3 text-sm shadow-sm";
+        item.innerHTML = `
+          <strong>${date}</strong><br>
+          <span class="mr-1.5 mt-1 inline-block rounded-full border border-pink-300 bg-pink-100 px-2 py-1 text-xs text-rose-700">Tasks: ${doneTasks}/${totalTasks}</span>
+          <span class="mr-1.5 mt-1 inline-block rounded-full border border-pink-300 bg-pink-100 px-2 py-1 text-xs text-rose-700">Water: ${day.waterDone.toFixed(2)}/${day.waterGoal.toFixed(1)} L</span>
+          <span class="mr-1.5 mt-1 inline-block rounded-full border border-pink-300 bg-pink-100 px-2 py-1 text-xs text-rose-700">Coffee: ${day.coffeeDone}/${day.coffeeGoal}</span>
+          <span class="mr-1.5 mt-1 inline-block rounded-full border border-pink-300 bg-pink-100 px-2 py-1 text-xs text-rose-700">Protein: ${totals.protein.toFixed(1)}/${day.proteinGoal} g</span>
+          <span class="mr-1.5 mt-1 inline-block rounded-full border border-pink-300 bg-pink-100 px-2 py-1 text-xs text-rose-700">Fats: ${totals.fat.toFixed(1)}/${day.fatGoal} g</span>
+          <span class="mr-1.5 mt-1 inline-block rounded-full border border-pink-300 bg-pink-100 px-2 py-1 text-xs text-rose-700">Calories: ${Math.round(totals.calories)}/${day.calorieGoal} kcal</span>
+          ${day.workoutNotes ? `<div class="mt-2 text-xs text-rose-700"><strong>Workout Notes:</strong> ${day.workoutNotes}</div>` : ""}
+          ${day.selfCareNotes ? `<div class="mt-1 text-xs text-rose-700"><strong>Extra Self Care:</strong> ${day.selfCareNotes}</div>` : ""}
+          ${day.medicineNotes ? `<div class="mt-1 text-xs text-rose-700"><strong>Extra Medicines:</strong> ${day.medicineNotes}</div>` : ""}
+        `;
+        box.appendChild(item);
+      }
+    }
+
+    let allData = loadData();
+    document.getElementById("todayDate").textContent = `Today: ${todayKey}`;
+    document.getElementById("appVersion").textContent = APP_VERSION;
+
+    function bindNumeric(id, field) {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => {
+        allData[todayKey][field] = Math.max(0, safeNumber(el.value, 0));
+        persistAndRender(false);
+      });
+    }
+
+    bindNumeric("waterGoal", "waterGoal");
+    bindNumeric("coffeeGoal", "coffeeGoal");
+    bindNumeric("proteinGoal", "proteinGoal");
+    bindNumeric("fatGoal", "fatGoal");
+    bindNumeric("calorieGoal", "calorieGoal");
+
+    function bindStepper(minusId, plusId, inputId, field, step = 1, decimals = 0) {
+      const minusBtn = document.getElementById(minusId);
+      const plusBtn = document.getElementById(plusId);
+      const inputEl = document.getElementById(inputId);
+
+      const updateValue = (next) => {
+        const raw = Math.max(0, safeNumber(next, 0));
+        allData[todayKey][field] = Number(raw.toFixed(decimals));
+        persistAndRender();
+      };
+
+      minusBtn.addEventListener("click", () => {
+        updateValue(allData[todayKey][field] - step);
+      });
+
+      plusBtn.addEventListener("click", () => {
+        updateValue(allData[todayKey][field] + step);
+      });
+
+      inputEl.addEventListener("input", () => {
+        updateValue(inputEl.value);
+      });
+    }
+
+    bindStepper("waterMinus", "waterPlus", "waterDone", "waterDone", WATER_STEP_LITERS, 2);
+    bindStepper("coffeeMinus", "coffeePlus", "coffeeDone", "coffeeDone");
+
+    document.getElementById("addMealBtn").addEventListener("click", () => {
+      const name = document.getElementById("mealName").value.trim();
+      const protein = Math.max(0, safeNumber(document.getElementById("mealProtein").value, 0));
+      const fat = Math.max(0, safeNumber(document.getElementById("mealFat").value, 0));
+      const calories = Math.max(0, safeNumber(document.getElementById("mealCalories").value, 0));
+      allData[todayKey].meals.push({ name, protein, fat, calories });
+      document.getElementById("mealName").value = "";
+      document.getElementById("mealProtein").value = "0";
+      document.getElementById("mealFat").value = "0";
+      document.getElementById("mealCalories").value = "0";
+      persistAndRender();
+    });
+
+    document.getElementById("resetTodayBtn").addEventListener("click", () => {
+      const sure = window.confirm("Reset today's tracking data?");
+      if (!sure) return;
+      allData[todayKey] = defaultDay();
+      persistAndRender();
+    });
+
+    function persistAndRender(syncInputs = true) {
+      cleanupDays(allData);
+      saveData(allData);
+      render(syncInputs);
+    }
+
+    function persistOnly() {
+      cleanupDays(allData);
+      saveData(allData);
+    }
+
+    function render(syncInputs = true) {
+      allData[todayKey] = normalizeDay(allData[todayKey]);
+      const day = allData[todayKey];
+      if (syncInputs) {
+        document.getElementById("waterGoal").value = day.waterGoal;
+        document.getElementById("waterDone").value = day.waterDone.toFixed(2);
+        document.getElementById("coffeeGoal").value = day.coffeeGoal;
+        document.getElementById("coffeeDone").value = day.coffeeDone;
+        document.getElementById("proteinGoal").value = day.proteinGoal;
+        document.getElementById("fatGoal").value = day.fatGoal;
+        document.getElementById("calorieGoal").value = day.calorieGoal;
+      }
+
+      const totals = getTotals(day);
+      setProgress("waterBar", "waterText", day.waterDone, day.waterGoal, " L");
+      setProgress("coffeeBar", "coffeeText", day.coffeeDone, day.coffeeGoal);
+      setProgress("proteinBar", "proteinText", totals.protein.toFixed(1), day.proteinGoal, " g");
+      setProgress("fatBar", "fatText", totals.fat.toFixed(1), day.fatGoal, " g");
+      setProgress("calorieBar", "calorieText", Math.round(totals.calories), day.calorieGoal, " kcal");
+
+      renderTasks(day);
+      renderMeals(day);
+      renderHistory(allData);
+
+      const doneTasks = Object.values(day.tasks).filter(Boolean).length;
+      const taskProgress = `${doneTasks}/${taskDefs.length} tasks`;
+      const completion = [
+        taskProgress,
+        `Water ${day.waterDone.toFixed(2)}/${day.waterGoal.toFixed(1)}L`,
+        `Coffee ${day.coffeeDone}/${day.coffeeGoal}`,
+        `Protein ${totals.protein.toFixed(1)}/${day.proteinGoal}g`,
+        `Fats ${totals.fat.toFixed(1)}/${day.fatGoal}g`,
+        `Calories ${Math.round(totals.calories)}/${day.calorieGoal}kcal`
+      ].join(" | ");
+      document.getElementById("completionText").textContent = completion;
+    }
+
+    render();
+  </script>
+</body>
+</html>
